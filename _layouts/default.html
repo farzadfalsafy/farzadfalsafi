@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}, {{ site.tagline | downcase }}{% endif %}</title>
+<meta name="description" content="{{ page.dek | default: site.description | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="{{ '/' | relative_url }}"><i></i>{{ site.title }}</a>
+  <nav id="nav"><a href="{{ '/#about' | relative_url }}">About</a><a href="{{ '/blog/' | relative_url }}">Blog</a><a href="{{ '/journal/' | relative_url }}">Journal</a><a href="{{ '/#contact' | relative_url }}">Contact</a></nav>
+</div></header>
+{{ content }}
+<footer><div class="wrap"><span>{{ site.title }} · {{ site.tagline }}</span><span>© {{ site.time | date: "%Y" }}</span></div></footer>
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

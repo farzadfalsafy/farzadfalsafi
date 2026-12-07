@@ -1,0 +1,9 @@
+---
+layout: default
+title: Blog
+---
+<main class="band"><div class="wrap">
+  <h2>Weekly blog</h2>
+  <p style="margin-top:12px;color:var(--mute)">A new post every Monday on data engineering, analytics and AI.</p>
+  <div class="all">{% for p in site.posts %}<a class="card" href="{{ p.url | relative_url }}">{% include post-meta.html p=p %}<h3 style="margin:6px 0 8px">{{ p.title }}</h3><p style="margin:0;color:var(--mute)">{{ p.dek }}</p></a>{% endfor %}</div>
+</div></main>

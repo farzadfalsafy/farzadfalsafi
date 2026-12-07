@@ -1,0 +1,23 @@
+# Site settings. Edit these, then push: GitHub Pages rebuilds the site.
+title: Farzad
+tagline: Data engineering, analytics and AI
+description: Data engineer writing about pipelines, models, analytics and where AI actually fits in. A new post every week.
+# Fill these in to show them on the Contact section (leave blank to show "to add")
+email: ""
+linkedin: ""      # full URL, e.g. https://www.linkedin.com/in/yourname
+github: ""        # full URL, e.g. https://github.com/yourname
+
+# If the site lives at username.github.io leave baseurl empty.
+# If it lives at username.github.io/repo-name set baseurl: /repo-name
+baseurl: "/farzadfalsafi"
+url: "https://farzadfalsafy.github.io"
+
+permalink: /blog/:title/
+markdown: kramdown
+collections:
+  journal:
+    output: false
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

@@ -1,0 +1,10 @@
+---
+layout: default
+title: Journal
+---
+<main class="band"><div class="wrap">
+  <h2>Journal</h2>
+  <p style="margin-top:12px;color:var(--mute)">Short, unpolished notes from the week.</p>
+  {% assign entries = site.journal | sort: "date" | reverse %}
+  {% include journal-list.html entries=entries %}
+</div></main>

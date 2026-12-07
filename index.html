@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{% assign f = site.posts.first %}
+<main>
+  <section class="band" id="home"><div class="wrap hero">
+    <h1>{{ site.title }}</h1>
+    <div>
+      <p class="lede">{{ site.description }}</p>
+      <div class="btns"><a class="btn fill" href="{{ '/blog/' | relative_url }}">Read the blog</a><a class="btn" href="{{ '/journal/' | relative_url }}">Open the journal</a></div>
+    </div>
+  </div></section>
+
+  <section class="pipe" aria-label="Pipeline illustration: sources, ingest, transform, warehouse, insight">
+    <div class="fig"><svg id="pipe" role="img" aria-label="A data pipeline from sources to insight"></svg></div>
+    <div class="cap wrap"><span>Sources, ingest, transform, model, insight: the route every post follows.</span>{% if f %}<span>This week: {{ f.title }}</span>{% endif %}</div>
+  </section>
+
+  <section class="band" id="about"><div class="wrap two">
+    <div>
+      <h2>Building data systems people can trust</h2>
+      <p style="margin-top:18px">I work where raw data becomes something a business can act on: reliable pipelines, clean models, analytics people believe, and AI features that stand on solid data rather than hope.</p>
+      <p>This site is my public notebook. The blog holds a considered post each week. The journal is shorter: what I tried, what broke, what I learned.</p>
+    </div>
+    <div class="focus" aria-label="Focus areas">
+      <div><b>Data engineering</b><span>Batch and streaming pipelines, orchestration, data contracts, idempotent backfills, cost-aware warehouse design.</span></div>
+      <div><b>Analytics</b><span>Dimensional modelling, metrics layers, dashboards that answer one question well, and testing the numbers behind them.</span></div>
+      <div><b>AI</b><span>Retrieval over company data, evaluation, feature pipelines, and the plumbing that keeps models fed and honest.</span></div>
+    </div>
+  </div></section>
+
+  <section class="band soft" id="blog"><div class="wrap">
+    <h2>Weekly blog</h2>
+    <div class="feat">
+      <div>{% if f %}<a class="card big" href="{{ f.url | relative_url }}"><div>{% include post-meta.html p=f %}<h3>{{ f.title }}</h3><p>{{ f.dek }}</p></div><span style="font-weight:600">Read this week's post</span></a>{% endif %}</div>
+      <div class="list">{% for p in site.posts offset:1 limit:2 %}<a class="card" href="{{ p.url | relative_url }}">{% include post-meta.html p=p %}<h3>{{ p.title }}</h3><p>{{ p.dek }}</p></a>{% endfor %}</div>
+    </div>
+    <p style="margin-top:18px"><a class="back" href="{{ '/blog/' | relative_url }}">All posts</a></p>
+  </div></section>
+
+  <section class="band" id="journal"><div class="wrap">
+    <div class="two" style="align-items:end">
+      <h2>Journal</h2>
+      <p style="margin:0">Short, unpolished notes from the week. Less finished than the blog, more honest about the dead ends.</p>
+    </div>
+    {% assign entries = site.journal | sort: "date" | reverse %}
+    {% assign recent = entries | slice: 0, 4 %}
+    {% include journal-list.html entries=recent %}
+    <p style="margin-top:14px"><a class="back" href="{{ '/journal/' | relative_url }}">Whole journal</a></p>
+  </div></section>
+
+  <section class="band contact" id="contact"><div class="wrap two">
+    <div>
+      <h2>Let's talk data</h2>
+      <p style="margin-top:18px">Questions about a post, a pipeline that keeps breaking, or a project you'd like a hand with.</p>
+    </div>
+    <div class="links">
+      <div><span>LinkedIn</span>{% if site.linkedin != "" %}<a href="{{ site.linkedin }}">Profile</a>{% else %}<span>Link to add</span>{% endif %}</div>
+      <div><span>GitHub</span>{% if site.github != "" %}<a href="{{ site.github }}">Profile</a>{% else %}<span>Link to add</span>{% endif %}</div>
+      <div><span>Email</span>{% if site.email != "" %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}<span>Address to add</span>{% endif %}</div>
+    </div>
+  </div></section>
+</main>

@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<main class="band"><article>
+  <a class="back" href="{{ '/blog/' | relative_url }}">All posts</a>
+  {% include post-meta.html p=page %}
+  <h1>{{ page.title }}</h1>
+  {% if page.dek %}<p style="font-size:20px;color:var(--mute)">{{ page.dek }}</p>{% endif %}
+  {{ content }}
+  <a class="back" href="{{ '/blog/' | relative_url }}">Back to all posts</a>
+</article></main>

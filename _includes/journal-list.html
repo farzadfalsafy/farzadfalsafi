@@ -1,0 +1,3 @@
+<ol class="jr">{% for j in include.entries %}
+  <li><time>{{ j.date | date: "%-d %b" }}<small>{{ j.date | date: "%a %Y" }}</small></time><div><div class="mood">{{ j.mood }}</div>{{ j.content | markdownify }}</div></li>{% endfor %}
+</ol>
